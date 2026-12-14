@@ -64,6 +64,12 @@ function addV(){const d=document.createElement("div");d.className="vrow";d.style
 $("vda").onclick=addV;
 const say=(t,ok)=>{$("er").textContent=t;$("er").style.color=ok?"#25a244":"#c0392b"};
 document.addEventListener("input",upd);document.addEventListener("change",upd);pko();dts();ako();upd();
+const qp=new URLSearchParams(location.search),qi=qp.get("pk");
+if(qi!==null&&PK[+qi]){const i=+qi;$("je").value=PK[i][0];pko();$("pk").value=i;dts();ako();
+ if(qp.get("h"))$("du").value=+qp.get("h")*100000;
+ document.querySelectorAll("#ak input").forEach(c=>{if(c.dataset.n==="Video Cinematic")c.checked=qp.get("v")==="1";else if(/QR/i.test(c.dataset.n)&&+c.dataset.p>0)c.checked=qp.get("q")==="1"});
+ upd();}
+
 const BANK="BRI",REK="4527-0100-2012-506",AN="ACHMAD AFFANDI";$("rb").textContent=BANK+" · a/n "+AN;$("rk").textContent=REK;
 async function cpy(t){try{await navigator.clipboard.writeText(t);return 1}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();let k=0;try{k=document.execCommand("copy")}catch(_){}a.remove();return k}}
 $("cr").onclick=async()=>{const b=$("cr");b.textContent=(await cpy(REK.replace(/\D/g,"")))?"Tersalin ✓":"Salin manual";setTimeout(()=>b.textContent="Salin",1800)};
