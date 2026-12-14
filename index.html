@@ -64,8 +64,11 @@ function addV(){const d=document.createElement("div");d.className="vrow";d.style
 $("vda").onclick=addV;
 const say=(t,ok)=>{$("er").textContent=t;$("er").style.color=ok?"#25a244":"#c0392b"};
 document.addEventListener("input",upd);document.addEventListener("change",upd);pko();dts();ako();upd();
-const qp=new URLSearchParams(location.search),qi=qp.get("pk");
-if(qi!==null&&PK[+qi]){const i=+qi;$("je").value=PK[i][0];pko();$("pk").value=i;dts();ako();
+const qp=new URLSearchParams(location.search),qk=qp.get("pk"),qj=qp.get("je");
+let qi=-1;
+if(qk!==null&&qj!==null)qi=PK.findIndex(x=>x[0]===qj&&x[1]===qk);
+else if(qk!==null&&/^\d+$/.test(qk)&&PK[+qk])qi=+qk;
+if(qi>=0){const i=qi;$("je").value=PK[i][0];pko();$("pk").value=i;dts();ako();
  if(qp.get("h"))$("du").value=+qp.get("h")*100000;
  document.querySelectorAll("#ak input").forEach(c=>{if(c.dataset.n==="Video Cinematic")c.checked=qp.get("v")==="1";else if(/QR/i.test(c.dataset.n)&&+c.dataset.p>0)c.checked=qp.get("q")==="1"});
  upd();}
